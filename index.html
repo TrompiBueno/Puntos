@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Secuencia de números</title>
+
+<style>
+body{
+font-family:Arial;
+}
+
+.contenedor{
+display:flex;
+gap:40px;
+align-items:flex-start;
+}
+
+table{
+border-collapse:collapse;
+margin-top:20px;
+}
+
+td,th{
+border:1px solid black;
+padding:6px;
+text-align:center;
+}
+
+input{
+width:80px;
+}
+
+.reglas{
+border:1px solid black;
+padding:15px;
+margin-top:20px;
+max-width:300px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Secuencia</h2>
+
+<div class="contenedor">
+
+<div>
+<table id="tabla">
+<tr>
+<th>Columna 1</th>
+<th>Columna 2</th>
+</tr>
+
+<tr>
+<td><input id="n1" type="number"></td>
+<td><input id="n2" type="number"></td>
+</tr>
+</table>
+</div>
+
+<div class="reglas">
+<h3>Reglas</h3>
+
+<ul>
+<li>Introduce dos números iniciales.</li>
+<li>El número mayor pierde 200.</li>
+<li>El número menor se multiplica por 2.</li>
+<li>Si los dos números son iguales, se elige aleatoriamente cuál actúa como mayor y cuál como menor.</li>
+<li>El proceso se repite generando una secuencia.</li>
+</ul>
+
+</div>
+
+</div>
+
+<script>
+
+const input1 = document.getElementById("n1");
+const input2 = document.getElementById("n2");
+const tabla = document.getElementById("tabla");
+
+input1.addEventListener("input", iniciar);
+input2.addEventListener("input", iniciar);
+
+function iniciar(){
+
+while(tabla.rows.length > 2){
+tabla.deleteRow(2);
+}
+
+let a = Number(input1.value);
+let b = Number(input2.value);
+
+if(isNaN(a) || isNaN(b)) return;
+
+let limite = 1000;
+let i = 0;
+
+while(i < limite){
+
+if(a <= 0 || b <= 0) break;
+if(a > 1000000000 || b > 1000000000) break;
+
+if(a > b){
+a = a - 200;
+b = b * 2;
+}
+
+else if(b > a){
+b = b - 200;
+a = a * 2;
+}
+
+else{
+
+if(Math.random() < 0.5){
+a = a - 200;
+b = b * 2;
+}else{
+b = b - 200;
+a = a * 2;
+}
+
+}
+
+let fila = tabla.insertRow();
+let c1 = fila.insertCell();
+let c2 = fila.insertCell();
+
+c1.textContent = a;
+c2.textContent = b;
+
+i++;
+}
+
+}
+
+</script>
+
+</body>
+</html>
